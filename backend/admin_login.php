@@ -8,8 +8,10 @@ if (isset($_POST["btn"])) {
   $password = $_POST["password"];
 
   //db insertion
-  $query = "SELECT * FROM admin WHERE email='$email' AND password = '$password'";
-  $result = mysqli_query($con, $query);
+  $stmt = mysqli_prepare($con, "SELECT * FROM admin WHERE email=? AND password = ?");
+  mysqli_stmt_bind_param($stmt, "ss", $email, $password);
+  mysqli_stmt_execute($stmt);
+  $result = mysqli_stmt_get_result($stmt);
   if (mysqli_num_rows($result) > 0) {
     //get the user data
     $user_data = [];
